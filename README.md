@@ -17,8 +17,31 @@ Enter the code for admin.py and models.py
 Execute Django admin and create details for 10 Orders
 
 # PROGRAM
+```
+models.py
+
+from django.db import models
+class Order (models.Model):
+    ID_NO = models.BigAutoField(primary_key=True)
+    NAME = models.CharField(max_length=20)
+    NUMBER_OF_ORDERS = models.IntegerField(blank=True)
+    DATE_OF_DELIVERY = models.DateField(blank=True)
+    PHONE_NO = models.IntegerField(null=True,default=0)
+    ADDRESS = models.CharField(max_length=30,default="NA")
+    NAME_OF_THE_AGENT = models.CharField(max_length=30,default="NA")
+
+admin.py
+
+from django.contrib import admin
+from .models import Order
+
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ("ID_NO","NAME","NUMBER_OF_ORDERS","DATE_OF_DELIVERY","PHONE_NO","ADDRESS","NAME_OF_THE_AGENT")
+admin.site.register(Order,OrderAdmin)
+
+```
 # OUTPUT
-Include the screenshot of your admin page.
+![alt text](<Screenshot 2026-12-09 144549.png>)
 
 # RESULT
 Thus the program for creating a database using ORM hass been executed successfully
