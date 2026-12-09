@@ -1,5 +1,5 @@
 # Ex02 Django ORM Web Application
-# Date:
+# Date:20.11.2026
 # AIM
 To develop a Django application to store and retrieve data from a Swiggy/Zomato database using Object Relational Mapping(ORM).
 
